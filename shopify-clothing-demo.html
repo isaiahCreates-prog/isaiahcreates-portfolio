@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA THREADS | Shopify Style Clothing Demo Store by isaiahcreates</title>
+<meta name="description" content="A Shopify style clothing demo store built by isaiahcreates to show store design, trust signals, popup, cart and checkout flow. Concept store, not a real shop.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14213d;background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}img{width:100%;height:100%;object-fit:cover;display:block}
+.announce{background:#072a5e;color:#fff;text-align:center;padding:10px 16px;font-weight:700;font-size:.92rem}
+.announce span{color:#9fd0ff}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #dbe7f5}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 20px}
+.logo{font-size:1.45rem;font-weight:950;letter-spacing:.08em;color:#072a5e}.logo b{color:#0b66e3}
+.links{display:flex;gap:26px;font-weight:700;color:#40536a}.links a:hover{color:#0b66e3}
+.icons{display:flex;gap:10px;align-items:center}.iconbtn{border:1px solid #dbe7f5;background:#fff;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;color:#072a5e}
+.cartcount{background:#0b66e3;color:#fff;border-radius:999px;padding:1px 8px;margin-left:5px}
+.demoflag{background:#fff3d6;border-bottom:1px solid #f2d48a;color:#6b4a00;text-align:center;padding:9px 16px;font-weight:750;font-size:.9rem}
+.hero{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:54px 20px 64px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#eaf3ff;color:#0b66e3;font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:.76rem;padding:8px 13px;border-radius:999px}
+.bag{width:20px;height:20px;border-radius:5px;background:#95bf47;color:#fff;display:grid;place-items:center;font-weight:950;font-size:.8rem}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.04em;color:#072a5e;margin:20px 0}h1 em{font-style:normal;color:#0b66e3}
+.lead{font-size:1.15rem;color:#52657d;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:13px;margin:28px 0}.btn{display:inline-flex;justify-content:center;align-items:center;background:#0b66e3;color:#fff;border:2px solid #0b66e3;font-weight:900;padding:14px 25px;border-radius:999px;cursor:pointer;box-shadow:0 12px 28px rgba(11,102,227,.22)}
+.btn.light{background:#fff;color:#072a5e;border-color:#dbe7f5;box-shadow:none}.btn:hover{background:#072a5e;color:#fff}
+.heroimg{height:560px;border-radius:30px;overflow:hidden;position:relative;box-shadow:0 28px 70px rgba(7,42,94,.18)}
+.heroimg:after{content:"New season essentials";position:absolute;left:18px;bottom:18px;background:#fff;color:#072a5e;font-weight:900;padding:11px 16px;border-radius:999px}
+.trust{max-width:1180px;margin:auto;padding:0 20px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust div{background:#f5f9ff;border:1px solid #dbe7f5;border-radius:18px;padding:18px}.trust b{color:#072a5e;display:block}.trust p{color:#52657d;font-size:.92rem}
+section{max-width:1180px;margin:auto;padding:64px 20px}.kicker{color:#0b66e3;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+h2{font-size:clamp(2rem,4vw,3rem);color:#072a5e;letter-spacing:-.03em;line-height:1.12;margin:10px 0 12px}.sub{color:#52657d;max-width:720px}
+.collections{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.collection{height:360px;border-radius:26px;overflow:hidden;position:relative}.collection div{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.95);border-radius:18px;padding:16px}.collection b{color:#072a5e;font-size:1.15rem}.collection p{color:#52657d;font-size:.92rem}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
+.product{border:1px solid #dbe7f5;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 14px 36px rgba(7,42,94,.06)}
+.pimg{height:290px;position:relative}.tag{position:absolute;left:12px;top:12px;background:#fff;color:#0b66e3;font-weight:900;font-size:.74rem;padding:6px 10px;border-radius:999px}
+.pbody{padding:18px}.stars{color:#f2a900;letter-spacing:.08em}.pbody h3{color:#072a5e;margin:5px 0}.pbody p{color:#52657d;font-size:.92rem}
+.price{font-weight:950;color:#072a5e;font-size:1.15rem;margin:12px 0}.price s{color:#8aa0b8;font-size:.92rem;margin-left:6px}
+label{font-size:.82rem;font-weight:850;color:#40536a;display:block;margin-top:10px}select{width:100%;padding:10px;border:1px solid #dbe7f5;border-radius:12px;margin-top:5px;background:#fff}
+.add{width:100%;margin-top:15px;background:#072a5e;color:#fff;border:0;border-radius:999px;padding:13px;font-weight:900;cursor:pointer}.add:hover{background:#0b66e3}
+.feature{background:#072a5e;color:#fff;border-radius:32px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}.feature .txt{padding:46px}.feature h2{color:#fff}.feature p{color:#cfe2fb}.feature ul{list-style:none;margin:22px 0;display:grid;gap:12px;font-weight:750}.feature li:before{content:"✓";color:#7cc0ff;margin-right:10px}.feature .img{min-height:430px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.review{background:#f5f9ff;border:1px solid #dbe7f5;border-radius:22px;padding:24px}.review p{color:#40536a;margin:12px 0}.review b{color:#072a5e}
+.note{background:#fff8e6;border:1px solid #f2d48a;border-radius:16px;padding:15px 18px;color:#6b4a00;font-weight:700;margin-top:18px}
+.faq{display:grid;gap:12px;margin-top:28px;max-width:860px}details{border:1px solid #dbe7f5;border-radius:16px;padding:18px 20px}summary{font-weight:900;color:#072a5e;cursor:pointer}details p{color:#52657d;margin-top:9px}
+.newsletter{background:linear-gradient(135deg,#eaf3ff,#fff);border:1px solid #dbe7f5;border-radius:30px;padding:42px;text-align:center}
+input{padding:14px 16px;border:1px solid #c9dcf2;border-radius:999px;min-width:min(340px,100%)}
+footer{background:#071f45;color:#cfe2fb;padding:48px 20px}.foot{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer b{color:#fff}footer a{display:block;margin-top:9px}
+.overlay{position:fixed;inset:0;background:rgba(7,31,69,.62);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.overlay.open{display:flex}
+.modal{background:#fff;border-radius:28px;max-width:760px;width:100%;overflow:hidden;display:grid;grid-template-columns:.95fr 1.05fr;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.3)}
+.modal .img{min-height:430px}.modal .txt{padding:36px}.close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.offer{font-size:2.4rem;color:#072a5e;font-weight:950;line-height:1.05;margin:12px 0}.small{color:#52657d;font-size:.9rem}
+.drawer{position:fixed;right:0;top:0;height:100dvh;width:min(430px,100%);background:#fff;z-index:90;transform:translateX(105%);transition:.3s;box-shadow:-20px 0 60px rgba(7,42,94,.2);display:flex;flex-direction:column}.drawer.open{transform:none}
+.drawerhead{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #dbe7f5}.drawerhead b{color:#072a5e;font-size:1.2rem}
+.cartitems{padding:18px;overflow:auto;flex:1;display:grid;align-content:start;gap:14px}.cartitem{display:grid;grid-template-columns:72px 1fr;gap:13px;border:1px solid #dbe7f5;border-radius:16px;padding:10px}.cartitem img{height:82px;border-radius:12px}.qty{display:flex;gap:8px;align-items:center;margin-top:7px}.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #dbe7f5;background:#fff;cursor:pointer}
+.cartfoot{border-top:1px solid #dbe7f5;padding:20px}.row{display:flex;justify-content:space-between;margin:8px 0}.total{font-weight:950;color:#072a5e;font-size:1.15rem}
+.checkoutmodal{max-width:620px;display:block;padding:34px}.field{margin-top:14px}.field input{width:100%;border-radius:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.success{display:none;background:#eafaf2;border:1px solid #bfe6d2;color:#145c3d;border-radius:16px;padding:16px;margin-top:16px;font-weight:750}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#072a5e;color:#fff;padding:14px 20px;border-radius:999px;font-weight:850;z-index:100;transition:.3s}.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.links{display:none}.hero,.feature{grid-template-columns:1fr}.heroimg{height:430px}.trust,.products{grid-template-columns:repeat(2,1fr)}.collections,.reviews{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.modal{grid-template-columns:1fr}.modal .img{min-height:220px}}
+@media(max-width:560px){.trust,.products{grid-template-columns:1fr}.hero{padding-top:34px}.heroimg{height:360px}.feature .txt,.newsletter{padding:28px 22px}.grid2{grid-template-columns:1fr}.btn{width:100%}.nav{padding:14px 16px}}
+</style></head><body>
+<div class="announce">Free shipping on orders over $75 <span>·</span> Easy 30 day returns <span>·</span> Secure checkout</div>
+<header><div class="nav"><a class="logo" href="#">NOVA<b>THREADS</b></a>
+<nav class="links"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#reviews">Reviews</a><a href="#faq">Help</a></nav>
+<div class="icons"><button class="iconbtn" onclick="openPopup()">10% off</button><button class="iconbtn" onclick="openCart()">Cart<span class="cartcount" id="cartCount">0</span></button></div></div></header>
+<div class="demoflag">Concept demo store by isaiahcreates. Built in Shopify style to show design and buying flow. Not a real shop, no real orders or payments.</div>
+
+<main>
+<div class="hero"><div>
+<span class="eyebrow"><span class="bag">S</span> Shopify style clothing store</span>
+<h1>Clothing that looks good and feels <em>easy to buy.</em></h1>
+<p class="lead">Clean product pages, clear sizes, honest shipping and returns, and a calm checkout. This is the kind of store experience I help Shopify and Etsy sellers build.</p>
+<div class="cta"><a class="btn" href="#shop">Shop best sellers</a><button class="btn light" onclick="openPopup()">Get 10% off</button></div>
+<p class="small">★★★★★ Demo rating layout · Secure checkout cues · Size guide on every product</p>
+</div><div class="heroimg"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80" alt="Clothing rail in a bright fashion store"></div></div>
+
+<div class="trust">
+<div><b>Free shipping over $75</b><p>Shown before checkout, no surprise at the end.</p></div>
+<div><b>30 day returns</b><p>Simple returns explained in plain words.</p></div>
+<div><b>Secure checkout</b><p>Trusted payment cues beside the buy button.</p></div>
+<div><b>Real support</b><p>Contact details easy to find on every page.</p></div>
+</div>
+
+<section id="collections"><div class="kicker">Collections</div><h2>Shop by the look you came for</h2><p class="sub">Clear collections help visitors find the right product fast instead of scrolling a mixed page and leaving.</p>
+<div class="collections">
+<article class="collection"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" alt="Folded colourful t shirts"><div><b>Everyday tees</b><p>Soft basics in colours that match everything.</p></div></article>
+<article class="collection"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80" alt="Brown leather jacket"><div><b>Jackets and layers</b><p>Statement pieces with clear fit guidance.</p></div></article>
+<article class="collection"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80" alt="Blue denim jeans"><div><b>Denim that fits</b><p>Waist, length and stretch explained simply.</p></div></article>
+</div></section>
+
+<section id="shop"><div class="kicker">Best sellers</div><h2>Products with nothing hidden</h2><p class="sub">Price, rating layout, size, colour and the next step are all visible. Try adding an item to see the cart and mock checkout.</p>
+<div class="products" id="products"></div></section>
+
+<section><div class="feature"><div class="txt"><div class="kicker" style="color:#7cc0ff">Why shoppers trust this layout</div><h2>Every question answered before checkout</h2><p>Most stores lose sales because visitors cannot find size help, shipping time, returns or proof that a real business is behind the page.</p>
+<ul><li>Size guide and fit notes on the product page</li><li>Shipping time and cost shown early</li><li>Returns and contact details in plain words</li><li>Discount popup that does not block shopping</li><li>Cart drawer with free shipping progress</li></ul>
+<button class="btn" onclick="openPopup()">See the popup</button></div>
+<div class="img"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" alt="Bright clothing store interior"></div></div></section>
+
+<section id="reviews"><div class="kicker">Social proof layout</div><h2>Reviews placed where doubt happens</h2><p class="sub">On a real client store, only real customer reviews belong here. These cards show the layout only.</p>
+<div class="reviews">
+<article class="review"><div class="stars">★★★★★</div><p>“Example review card. Fit, fabric and delivery comments go here once real orders come in.”</p><b>Verified buyer layout</b></article>
+<article class="review"><div class="stars">★★★★★</div><p>“Example review card. A photo review helps shoppers judge colour and size with confidence.”</p><b>Photo review layout</b></article>
+<article class="review"><div class="stars">★★★★★</div><p>“Example review card. Honest reviews, good and bad, build more trust than perfect claims.”</p><b>Honest review layout</b></article>
+</div><div class="note">Demo note: no fake reviews are claimed for this concept store. Real stores should publish real reviews only.</div></section>
+
+<section id="faq"><div class="kicker">Help centre</div><h2>Shipping, returns and sizing</h2>
+<div class="faq">
+<details open><summary>How long is shipping?</summary><p>Demo answer layout: orders leave in 2 to 4 business days, with tracking by email. A real store must state its true times here.</p></details>
+<details><summary>Can I return an item?</summary><p>Demo answer layout: returns within 30 days in original condition, with the return address and refund timing stated clearly.</p></details>
+<details><summary>How do sizes run?</summary><p>Each product shows a size selector and fit note. A full size chart with chest, waist and length measurements belongs beside it.</p></details>
+<details><summary>Is checkout secure?</summary><p>This demo checkout is a mock and takes no payment. A live Shopify store uses Shopify secure checkout and trusted payment methods.</p></details>
+</div></section>
+
+<section><div class="newsletter"><div class="kicker">Email list</div><h2>Get first access to new drops</h2><p class="sub" style="margin:0 auto 22px">One useful email a week. New arrivals, restocks and subscriber offers. No spam.</p>
+<form onsubmit="subscribe(event)"><input type="email" required placeholder="Your email address" aria-label="Email address"> <button class="btn" type="submit">Join the list</button></form>
+<p class="small" style="margin-top:14px">Demo form only. Nothing is sent or stored.</p></div></section>
+</main>
+
+<footer><div class="foot"><div><b>NOVATHREADS</b><p style="margin-top:10px">Concept clothing store designed by isaiahcreates for Shopify and Etsy sellers who want a store that looks trusted and sells with clarity.</p><p style="margin-top:12px"><a href="dropshipping.html">Back to isaiahcreates portfolio</a><a href="mailto:info.isaiahcreate@gmail.com">info.isaiahcreate@gmail.com</a></p></div>
+<div><b>Shop</b><a href="#shop">Best sellers</a><a href="#collections">Collections</a><a href="#reviews">Reviews</a></div>
+<div><b>Help</b><a href="#faq">Shipping</a><a href="#faq">Returns</a><a href="#faq">Size guide</a><a href="#faq">Contact</a></div>
+<div><b>Trust</b><a href="#faq">Privacy policy</a><a href="#faq">Terms of service</a><a href="#faq">Refund policy</a><a href="#faq">Secure checkout</a></div></div></footer>
+
+<div class="overlay" id="popup" role="dialog" aria-modal="true" aria-label="Discount popup"><div class="modal">
+<button class="close" onclick="closePopup()" aria-label="Close popup">×</button>
+<div class="img"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Folded white t shirt"></div>
+<div class="txt"><span class="eyebrow">Welcome offer</span><div class="offer">Get 10% off your first order</div>
+<p class="small">Join the list for new drops and subscriber offers. Use the demo code after joining.</p>
+<form onsubmit="claim(event)" style="margin-top:20px"><input type="email" required placeholder="Your email address" aria-label="Email for discount" style="width:100%"><button class="btn" style="width:100%;margin-top:12px" type="submit">Claim 10% off</button></form>
+<p class="small" id="codeBox" style="margin-top:14px"></p><button class="iconbtn" onclick="closePopup()" style="margin-top:10px">No thanks, keep shopping</button>
+<p class="small" style="margin-top:14px">Demo popup. No email is stored and no real discount is issued.</p></div></div></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart"><div class="drawerhead"><b>Your cart</b><button class="iconbtn" onclick="closeCart()">Close</button></div>
+<div style="padding:16px 20px 0"><p class="small" id="shipMsg">Free shipping unlocks at $75.</p><div style="height:9px;background:#eaf3ff;border-radius:99px;margin-top:8px;overflow:hidden"><div id="shipBar" style="height:100%;width:0;background:#0b66e3;transition:.3s"></div></div></div>
+<div class="cartitems" id="cartItems"></div>
+<div class="cartfoot"><div class="row"><span>Subtotal</span><b id="subtotal">$0.00</b></div><div class="row"><span>Shipping</span><b id="shipping">Calculated at checkout</b></div><div class="row total"><span>Total</span><span id="total">$0.00</span></div>
+<button class="btn" style="width:100%;margin-top:14px" onclick="openCheckout()">Secure checkout</button>
+<p class="small" style="text-align:center;margin-top:11px">Mock checkout for demo only. No payment is taken.</p></div></aside>
+
+<div class="overlay" id="checkout" role="dialog" aria-modal="true" aria-label="Mock checkout"><div class="modal checkoutmodal">
+<button class="close" onclick="closeCheckout()" aria-label="Close checkout">×</button>
+<span class="eyebrow">Mock checkout</span><h2 style="font-size:2rem">Checkout layout demo</h2>
+<p class="small">This shows the fields and trust cues a live Shopify checkout presents. Do not enter real card details. Nothing is sent.</p>
+<form onsubmit="finishCheckout(event)">
+<div class="field"><label>Email</label><input type="email" required placeholder="you@example.com"></div>
+<div class="grid2"><div class="field"><label>First name</label><input required placeholder="First name"></div><div class="field"><label>Last name</label><input required placeholder="Last name"></div></div>
+<div class="field"><label>Address</label><input required placeholder="Street address"></div>
+<div class="grid2"><div class="field"><label>City</label><input required placeholder="City"></div><div class="field"><label>Postal code</label><input required placeholder="Postal code"></div></div>
+<div class="field"><label>Demo card</label><input inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+<div class="row total" style="margin-top:18px"><span>Demo total</span><span id="checkoutTotal">$0.00</span></div>
+<button class="btn" style="width:100%;margin-top:14px" type="submit">Complete demo order</button>
+<div class="success" id="success">Demo order complete. On a live store this is where the order confirmation, tracking email and thank you page begin.</div>
+</form></div></div>
+
+<div class="toast" id="toast">Added to cart</div>
+<script>
+const products=[
+{name:"Essential Heavy Tee",desc:"240gsm cotton, relaxed fit, pre shrunk.",price:38,was:48,tag:"Best seller",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",alt:"Folded white heavy t shirt"},
+{name:"City Leather Jacket",desc:"Clean collar, quilted lining, true to size.",price:148,was:189,tag:"Limited",img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",alt:"Brown leather jacket"},
+{name:"Straight Fit Denim",desc:"Mid rise, slight stretch, no fading wash.",price:68,was:85,tag:"New",img:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",alt:"Blue straight fit jeans"},
+{name:"Everyday Graphic Tee",desc:"Soft print that will not crack or peel.",price:42,was:54,tag:"Back in stock",img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",alt:"Person wearing a printed t shirt"},
+{name:"Tailored Overshirt",desc:"Layer it open or buttoned, all season weight.",price:74,was:92,tag:"Staff pick",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",alt:"Man wearing a tailored jacket"},
+{name:"Relaxed Weekend Dress",desc:"Breathable fabric with pockets, midi length.",price:82,was:105,tag:"New",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",alt:"Woman wearing an elegant dress"},
+{name:"Classic Crew Tee",desc:"The one you will reach for every week.",price:34,was:44,tag:"Best seller",img:"https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",alt:"Man wearing a classic crew t shirt"},
+{name:"Studio Print Tee",desc:"Small chest print, garment dyed finish.",price:40,was:50,tag:"Low stock",img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80",alt:"Printed t shirt on a hanger"}];
+let cart=[];
+const money=n=>"$"+n.toFixed(2);
+document.getElementById("products").innerHTML=products.map((p,i)=>`<article class="product"><div class="pimg"><img src="${p.img}" alt="${p.alt}"><span class="tag">${p.tag}</span></div><div class="pbody"><div class="stars">★★★★★</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}<s>${money(p.was)}</s></div>
+<label>Size<select id="size${i}"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label>
+<label>Colour<select id="colour${i}"><option>Black</option><option>White</option><option>Navy</option><option>Sand</option></select></label>
+<button class="add" onclick="addToCart(${i})">Add to cart</button><p class="small" style="margin-top:9px">Ships in 2 to 4 business days · 30 day returns</p></div></article>`).join("");
+function addToCart(i){const size=document.getElementById("size"+i).value,colour=document.getElementById("colour"+i).value;const key=i+size+colour;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,i,size,colour,qty:1});renderCart();toast(products[i].name+" added to cart");openCart()}
+function changeQty(key,d){const item=cart.find(x=>x.key===key);if(!item)return;item.qty+=d;if(item.qty<1)cart=cart.filter(x=>x.key!==key);renderCart()}
+function renderCart(){const count=cart.reduce((a,x)=>a+x.qty,0),sub=cart.reduce((a,x)=>a+products[x.i].price*x.qty,0);document.getElementById("cartCount").textContent=count;
+document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{const p=products[x.i];return `<div class="cartitem"><img src="${p.img}" alt="${p.alt}"><div><b style="color:#072a5e">${p.name}</b><p class="small">${x.colour} · Size ${x.size}</p><b>${money(p.price*x.qty)}</b><div class="qty"><button onclick="changeQty('${x.key}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${x.key}',1)">+</button></div></div></div>`}).join(""):`<p class="small">Your cart is empty. Add a best seller to see the full buying flow.</p>`;
+const ship=sub>=75?0:(sub>0?6.95:0);document.getElementById("subtotal").textContent=money(sub);document.getElementById("shipping").textContent=sub===0?"Calculated at checkout":(ship===0?"Free":money(ship));document.getElementById("total").textContent=money(sub+ship);document.getElementById("checkoutTotal").textContent=money(sub+ship);
+document.getElementById("shipBar").style.width=Math.min(100,sub/75*100)+"%";document.getElementById("shipMsg").textContent=sub>=75?"Free shipping unlocked.":("Add "+money(75-sub)+" more for free shipping.")}
+function openCart(){document.getElementById("cartDrawer").classList.add("open")}function closeCart(){document.getElementById("cartDrawer").classList.remove("open")}
+function openPopup(){document.getElementById("popup").classList.add("open")}function closePopup(){document.getElementById("popup").classList.remove("open");sessionStorage.setItem("novaPopupSeen","1")}
+function openCheckout(){if(!cart.length){toast("Add an item first");return}closeCart();document.getElementById("checkout").classList.add("open")}
+function closeCheckout(){document.getElementById("checkout").classList.remove("open")}
+function claim(e){e.preventDefault();document.getElementById("codeBox").innerHTML="Demo code: <b>WELCOME10</b>. On a live store this code is created in Shopify discounts and emailed automatically.";toast("Demo code WELCOME10")}
+function subscribe(e){e.preventDefault();toast("Demo only, nothing stored");e.target.reset()}
+function finishCheckout(e){e.preventDefault();document.getElementById("success").style.display="block";toast("Demo order complete")}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+renderCart();
+setTimeout(()=>{if(!sessionStorage.getItem("novaPopupSeen"))openPopup()},4500);
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open")}));
+</script></body></html>
