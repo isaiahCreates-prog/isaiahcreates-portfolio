@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NOVA THREADS | Shopify Style Clothing Demo Store by isaiahcreates</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23072a5e'/%3E%3Cpath d='M18 24h28l-2.5 26a4 4 0 0 1-4 3.6h-15a4 4 0 0 1-4-3.6L18 24Z' fill='%230b66e3'/%3E%3Cpath d='M25 24v-3a7 7 0 0 1 14 0v3' fill='none' stroke='%2395bf47' stroke-width='4' stroke-linecap='round'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-size='15' font-weight='900' fill='white'%3ENT%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23072a5e'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='22' font-weight='900' fill='white'%3ENT%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#072a5e">
+<meta property="og:title" content="NOVATHREADS | Shopify Style Clothing Demo Store">
+<meta property="og:description" content="Premium Shopify style clothing demo by isaiahcreates. Concept store, not a real shop.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80">
 <meta name="description" content="A Shopify style clothing demo store built by isaiahcreates to show store design, trust signals, popup, cart and checkout flow. Concept store, not a real shop.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14213d;background:#fff;line-height:1.55}
@@ -73,6 +80,40 @@ body{background:linear-gradient(180deg,#fbfdff,#fff 420px)}header{box-shadow:0 1
 .quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid #dbe7f5}.quick button{border:1px solid #c9dcf2;background:#eaf3ff;color:#072a5e;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer}
 .chatform{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #dbe7f5}.chatform input{flex:1;min-width:0;border-radius:999px}.chatform button{background:#072a5e;color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:900;cursor:pointer}
 @media(max-width:560px){.chatbtn{right:14px;bottom:14px}.chatpanel{right:16px;bottom:78px}}
+
+/* Premium hero slider, five scroll story, footer */
+.heroWrap{background:radial-gradient(circle at 90% 0,#d7ebff 0,transparent 36%),radial-gradient(circle at 0 90%,#e6f4e9 0,transparent 30%),linear-gradient(180deg,#f4f9ff,#fff)}
+.heroStats{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px}.heroStats div b{color:#072a5e;font-size:1.25rem;display:block}.heroStats div span{color:#52657d;font-size:.85rem}
+.slider{height:580px;border-radius:32px;overflow:hidden;position:relative;box-shadow:0 32px 80px rgba(7,42,94,.22)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}.slide.active{opacity:1;pointer-events:auto}
+.slide img{transform:scale(1.04);transition:transform 5s ease}.slide.active img{transform:scale(1.12)}
+.slideCap{position:absolute;left:20px;right:20px;bottom:52px;background:rgba(7,31,69,.72);backdrop-filter:blur(10px);color:#fff;border-radius:20px;padding:18px 20px}
+.slideCap b{font-size:1.25rem;display:block}.slideCap p{color:#cfe2fb;font-size:.92rem;margin-top:3px}
+.slideNum{position:absolute;top:18px;left:18px;background:#fff;color:#072a5e;font-weight:950;padding:8px 13px;border-radius:999px;font-size:.82rem}
+.slideBtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#072a5e;font-size:1.3rem;font-weight:900;cursor:pointer;z-index:3;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.slideBtn.prev{left:14px}.slideBtn.next{right:14px}
+.dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:rgba(255,255,255,.55);cursor:pointer;transition:.25s}.dots button.active{width:30px;background:#fff}
+.scrollHint{text-align:center;color:#52657d;font-weight:800;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 0 26px}
+.scrollHint span{display:block;font-size:1.2rem;animation:bounce 1.8s infinite}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.marquee{background:#072a5e;color:#fff;overflow:hidden;padding:14px 0;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.marqueeTrack{display:flex;gap:44px;width:max-content;animation:scrollx 26s linear infinite}.marqueeTrack span{white-space:nowrap}.marqueeTrack i{color:#95bf47;font-style:normal}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.story{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+.storyCard{background:#fff;border:1px solid #dbe7f5;border-radius:22px;padding:22px;transition:.25s}.storyCard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(7,42,94,.13)}
+.storyCard .num{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#072a5e,#0b66e3);color:#fff;display:grid;place-items:center;font-weight:950;margin-bottom:14px}
+.storyCard b{color:#072a5e;display:block;margin-bottom:6px}.storyCard p{color:#52657d;font-size:.9rem}
+footer{padding:0}.footTop{max-width:1180px;margin:auto;padding:56px 20px 34px;display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:34px}
+.footLogo{font-size:1.6rem;font-weight:950;letter-spacing:.08em;color:#fff}.footLogo b{color:#4da3ff}
+footer h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+footer a{color:#cfe2fb}footer a:hover{color:#fff}
+.payBadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.payBadges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:850;font-size:.78rem;padding:7px 11px;border-radius:9px}
+.footNews{display:flex;gap:8px;margin-top:14px}.footNews input{flex:1;min-width:0;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}.footNews input::placeholder{color:#9db9d9}
+.footNews button{background:#95bf47;color:#072a5e;border:0;border-radius:999px;padding:0 20px;font-weight:950;cursor:pointer}
+.footBottom{border-top:1px solid rgba(255,255,255,.14)}.footBottomInner{max-width:1180px;margin:auto;padding:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem}
+@media(max-width:1000px){.story{grid-template-columns:repeat(2,1fr)}.footTop{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.slider{height:460px}}
+@media(max-width:560px){.story{grid-template-columns:1fr}.footTop{grid-template-columns:1fr}.slider{height:400px}.slideCap{bottom:48px}}
 </style></head><body>
 <div class="announce">Free shipping on orders over $75 <span>·</span> Easy 30 day returns <span>·</span> Secure checkout</div>
 <header><div class="nav"><a class="logo" href="#">NOVA<b>THREADS</b></a>
@@ -81,13 +122,23 @@ body{background:linear-gradient(180deg,#fbfdff,#fff 420px)}header{box-shadow:0 1
 <div class="demoflag">Concept demo store by isaiahcreates. Built in Shopify style to show design and buying flow. Not a real shop, no real orders or payments.</div>
 
 <main>
-<div class="hero"><div>
+<div class="heroWrap"><div class="hero"><div>
 <span class="eyebrow"><span class="bag">S</span> Shopify style clothing store</span>
 <h1>Clothing that looks good and feels <em>easy to buy.</em></h1>
 <p class="lead">Clean product pages, clear sizes, honest shipping and returns, and a calm checkout. This is the kind of store experience I help Shopify and Etsy sellers build.</p>
 <div class="cta"><a class="btn" href="#shop">Shop best sellers</a><button class="btn light" onclick="openPopup()">Get 10% off</button></div>
 <p class="small">★★★★★ Demo rating layout · Secure checkout cues · Size guide on every product</p>
-</div><div class="heroimg"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80" alt="Clothing rail in a bright fashion store"></div></div>
+<div class="heroStats"><div><b>5</b><span>hero story slides</span></div><div><b>30 days</b><span>easy returns layout</span></div><div><b>24/7</b><span>live chat demo</span></div></div>
+</div><div class="slider" id="heroSlider" aria-label="Store highlights, five slides">
+<div class="slide active"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80" alt="Clothing rail in a bright fashion store"><span class="slideNum">1 / 5</span><div class="slideCap"><b>New season essentials</b><p>01 · First impression. A clean hero that says what you sell in three seconds.</p></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=80" alt="Folded colourful t shirts"><span class="slideNum">2 / 5</span><div class="slideCap"><b>Everyday tees</b><p>02 · Shop by collection. Clear collections so visitors find their look fast.</p></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1200&q=80" alt="Brown leather jacket"><span class="slideNum">3 / 5</span><div class="slideCap"><b>Jackets and layers</b><p>03 · Product confidence. Fit notes, sizes and colours with nothing hidden.</p></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" alt="Bright clothing store interior"><span class="slideNum">4 / 5</span><div class="slideCap"><b>A store that feels real</b><p>04 · Trust before checkout. Shipping, returns and support answered early.</p></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80" alt="Folded white t shirt"><span class="slideNum">5 / 5</span><div class="slideCap"><b>10 percent welcome offer</b><p>05 · Easy checkout. Popup, live chat, cart drawer and calm checkout.</p></div></div>
+<button class="slideBtn prev" onclick="moveSlide(-1)" aria-label="Previous slide">‹</button><button class="slideBtn next" onclick="moveSlide(1)" aria-label="Next slide">›</button>
+<div class="dots" id="heroDots"></div></div></div>
+<div class="scrollHint">Scroll the store story<span>⌄</span></div></div>
+<div class="marquee"><div class="marqueeTrack"><span>Free shipping over $75 <i>✦</i></span><span>30 day returns <i>✦</i></span><span>Secure checkout <i>✦</i></span><span>Size guide on every product <i>✦</i></span><span>Live chat support <i>✦</i></span><span>Free shipping over $75 <i>✦</i></span><span>30 day returns <i>✦</i></span><span>Secure checkout <i>✦</i></span><span>Size guide on every product <i>✦</i></span><span>Live chat support <i>✦</i></span></div></div>
 
 <div class="trust">
 <div><b>Free shipping over $75</b><p>Shown before checkout, no surprise at the end.</p></div>
@@ -131,10 +182,19 @@ body{background:linear-gradient(180deg,#fbfdff,#fff 420px)}header{box-shadow:0 1
 <p class="small" style="margin-top:14px">Demo form only. Nothing is sent or stored.</p></div></section>
 </main>
 
-<footer><div class="foot"><div><b>NOVATHREADS</b><p style="margin-top:10px">Concept clothing store designed by isaiahcreates for Shopify and Etsy sellers who want a store that looks trusted and sells with clarity.</p><p style="margin-top:12px"><a href="dropshipping.html">Back to isaiahcreates portfolio</a><a href="mailto:info.isaiahcreate@gmail.com">info.isaiahcreate@gmail.com</a></p></div>
-<div><b>Shop</b><a href="#shop">Best sellers</a><a href="#collections">Collections</a><a href="#reviews">Reviews</a></div>
-<div><b>Help</b><a href="#faq">Shipping</a><a href="#faq">Returns</a><a href="#faq">Size guide</a><a href="#faq">Contact</a></div>
-<div><b>Trust</b><a href="#faq">Privacy policy</a><a href="#faq">Terms of service</a><a href="#faq">Refund policy</a><a href="#faq">Secure checkout</a></div></div></footer>
+<footer><div class="footTop">
+<div><div class="footLogo">NOVA<b>THREADS</b></div>
+<p style="margin-top:12px">Concept clothing store designed by isaiahcreates for Shopify and Etsy sellers whose stores are not well designed or not getting sales.</p>
+<p style="margin-top:12px"><a href="dropshipping.html">Back to isaiahcreates portfolio</a><a href="mailto:info.isaiahcreate@gmail.com">info.isaiahcreate@gmail.com</a></p>
+<div class="payBadges"><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>Shop Pay</span></div>
+<p class="small" style="color:#9db9d9;margin-top:10px">Payment badge layout only. This demo takes no payment.</p></div>
+<div><h4>Shop</h4><a href="#shop">Best sellers</a><a href="#collections">Collections</a><a href="#reviews">Reviews</a><a href="#shop">New arrivals</a><a href="#shop">Sale</a></div>
+<div><h4>Help</h4><a href="#faq">Shipping</a><a href="#faq">Returns and exchanges</a><a href="#faq">Size guide</a><a href="#faq">Track your order</a><a href="#faq">Contact us</a></div>
+<div><h4>Join the list</h4><p>New drops, restocks and subscriber offers. One useful email a week.</p>
+<form class="footNews" onsubmit="subscribe(event)"><input type="email" required placeholder="Your email address" aria-label="Email for newsletter"><button type="submit">Join</button></form>
+<h4 style="margin-top:24px">Policies</h4><a href="#faq">Privacy policy</a><a href="#faq">Terms of service</a><a href="#faq">Refund policy</a><a href="#faq">Shipping policy</a></div>
+</div>
+<div class="footBottom"><div class="footBottomInner"><span>© 2026 NOVATHREADS concept demo by isaiahcreates. Not a real shop.</span><span>Shopify style demo · No real orders · <a href="#" style="display:inline">Back to top ↑</a></span></div></div></footer>
 
 <div class="overlay" id="popup" role="dialog" aria-modal="true" aria-label="Discount popup"><div class="modal">
 <button class="close" onclick="closePopup()" aria-label="Close popup">×</button>
@@ -223,4 +283,15 @@ setTimeout(()=>{const b=document.getElementById("chatBody");if(b&&!document.getE
 renderCart();
 setTimeout(()=>{if(!sessionStorage.getItem("novaPopupSeen"))openPopup()},4500);
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open")}));
+
+let curSlide=0;const slideEls=document.querySelectorAll(".slide"),dotBox=document.getElementById("heroDots");
+slideEls.forEach((_,i)=>{const d=document.createElement("button");d.setAttribute("aria-label","Go to slide "+(i+1));if(i===0)d.className="active";d.onclick=()=>showSlide(i);dotBox.appendChild(d)});
+function showSlide(i){curSlide=(i+slideEls.length)%slideEls.length;slideEls.forEach((el,j)=>el.classList.toggle("active",j===curSlide));dotBox.querySelectorAll("button").forEach((d,j)=>d.classList.toggle("active",j===curSlide))}
+function moveSlide(d){showSlide(curSlide+d)}
+let slideTimer=setInterval(()=>moveSlide(1),4500);
+document.getElementById("heroSlider").addEventListener("mouseenter",()=>clearInterval(slideTimer));
+document.getElementById("heroSlider").addEventListener("mouseleave",()=>{clearInterval(slideTimer);slideTimer=setInterval(()=>moveSlide(1),4500)});
+let touchX=null;const sliderEl=document.getElementById("heroSlider");
+sliderEl.addEventListener("touchstart",e=>touchX=e.touches[0].clientX,{passive:true});
+sliderEl.addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>40)moveSlide(dx<0?1:-1);touchX=null},{passive:true});
 </script></body></html>
