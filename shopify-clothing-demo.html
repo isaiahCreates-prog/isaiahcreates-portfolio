@@ -56,6 +56,23 @@ footer{background:#071f45;color:#cfe2fb;padding:48px 20px}.foot{max-width:1180px
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#072a5e;color:#fff;padding:14px 20px;border-radius:999px;font-weight:850;z-index:100;transition:.3s}.toast.show{transform:translate(-50%,0)}
 @media(max-width:900px){.links{display:none}.hero,.feature{grid-template-columns:1fr}.heroimg{height:430px}.trust,.products{grid-template-columns:repeat(2,1fr)}.collections,.reviews{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.modal{grid-template-columns:1fr}.modal .img{min-height:220px}}
 @media(max-width:560px){.trust,.products{grid-template-columns:1fr}.hero{padding-top:34px}.heroimg{height:360px}.feature .txt,.newsletter{padding:28px 22px}.grid2{grid-template-columns:1fr}.btn{width:100%}.nav{padding:14px 16px}}
+
+/* Premium theme polish */
+body{background:linear-gradient(180deg,#fbfdff,#fff 420px)}header{box-shadow:0 10px 34px rgba(7,42,94,.06)}
+.hero h1{background:linear-gradient(92deg,#072a5e,#0b66e3 62%,#37a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}h1 em{color:transparent}
+.product,.collection,.review,.trust div{transition:transform .25s ease,box-shadow .25s ease}.product:hover,.collection:hover{transform:translateY(-6px);box-shadow:0 26px 55px rgba(7,42,94,.16)}
+.pimg img,.collection img,.heroimg img{transition:transform .6s ease}.product:hover .pimg img,.collection:hover img,.heroimg:hover img{transform:scale(1.06)}
+.btn,.add{transition:.2s}.add:active,.btn:active{transform:scale(.98)}
+.chatbtn{position:fixed;right:20px;bottom:20px;z-index:95;background:#072a5e;color:#fff;border:0;border-radius:999px;padding:15px 20px;font-weight:950;box-shadow:0 18px 42px rgba(7,42,94,.32);cursor:pointer;display:flex;gap:9px;align-items:center}
+.chatbtn .dotlive{width:10px;height:10px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 5px rgba(53,208,127,.18)}
+.chatpanel{position:fixed;right:20px;bottom:86px;z-index:96;width:min(380px,calc(100% - 32px));background:#fff;border:1px solid #dbe7f5;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(7,42,94,.28);transform:translateY(18px);opacity:0;pointer-events:none;transition:.28s}
+.chatpanel.open{transform:none;opacity:1;pointer-events:auto}
+.chathead{background:linear-gradient(135deg,#072a5e,#0b66e3);color:#fff;padding:20px}.chathead b{font-size:1.08rem}.chathead p{color:#cfe2fb;font-size:.88rem;margin-top:4px}
+.chatbody{height:300px;overflow:auto;padding:16px;display:grid;align-content:start;gap:10px;background:#f7fbff}
+.bubble{max-width:86%;padding:11px 14px;border-radius:18px;font-size:.93rem}.bubble.bot{background:#fff;border:1px solid #dbe7f5;border-bottom-left-radius:5px}.bubble.me{background:#0b66e3;color:#fff;justify-self:end;border-bottom-right-radius:5px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid #dbe7f5}.quick button{border:1px solid #c9dcf2;background:#eaf3ff;color:#072a5e;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer}
+.chatform{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #dbe7f5}.chatform input{flex:1;min-width:0;border-radius:999px}.chatform button{background:#072a5e;color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:900;cursor:pointer}
+@media(max-width:560px){.chatbtn{right:14px;bottom:14px}.chatpanel{right:16px;bottom:78px}}
 </style></head><body>
 <div class="announce">Free shipping on orders over $75 <span>·</span> Easy 30 day returns <span>·</span> Secure checkout</div>
 <header><div class="nav"><a class="logo" href="#">NOVA<b>THREADS</b></a>
@@ -150,6 +167,14 @@ footer{background:#071f45;color:#cfe2fb;padding:48px 20px}.foot{max-width:1180px
 <div class="success" id="success">Demo order complete. On a live store this is where the order confirmation, tracking email and thank you page begin.</div>
 </form></div></div>
 
+
+<button class="chatbtn" onclick="toggleChat()" aria-label="Open live chat demo"><span class="dotlive"></span> Live chat</button>
+<div class="chatpanel" id="chatPanel" role="dialog" aria-label="Live chat demo">
+<div class="chathead"><b>NOVATHREADS support</b><p>Typically replies in a few minutes · Demo chat, messages stay on this page</p></div>
+<div class="chatbody" id="chatBody"><div class="bubble bot">Hi, welcome to NOVATHREADS. Need help with sizing, shipping or returns?</div></div>
+<div class="quick"><button onclick="quickChat('What size should I choose?')">Size help</button><button onclick="quickChat('How long is shipping?')">Shipping</button><button onclick="quickChat('Can I return an item?')">Returns</button><button onclick="quickChat('Do you have a discount?')">Discount</button></div>
+<form class="chatform" onsubmit="sendChat(event)"><input id="chatInput" placeholder="Type your message" aria-label="Chat message"><button type="submit">Send</button></form>
+</div>
 <div class="toast" id="toast">Added to cart</div>
 <script>
 const products=[
@@ -167,7 +192,14 @@ document.getElementById("products").innerHTML=products.map((p,i)=>`<article clas
 <label>Size<select id="size${i}"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label>
 <label>Colour<select id="colour${i}"><option>Black</option><option>White</option><option>Navy</option><option>Sand</option></select></label>
 <button class="add" onclick="addToCart(${i})">Add to cart</button><p class="small" style="margin-top:9px">Ships in 2 to 4 business days · 30 day returns</p></div></article>`).join("");
-function addToCart(i){const size=document.getElementById("size"+i).value,colour=document.getElementById("colour"+i).value;const key=i+size+colour;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,i,size,colour,qty:1});renderCart();toast(products[i].name+" added to cart");openCart()}
+function addToCart(i){const size=document.getElementById("size"+i).value,colour=document.getElementById("colour"+i).value;const key=i+size+colour;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,i,size,colour,qty:1});
+function toggleChat(){document.getElementById("chatPanel").classList.toggle("open")}
+function addBubble(text,who){const d=document.createElement("div");d.className="bubble "+who;d.textContent=text;const b=document.getElementById("chatBody");b.appendChild(d);b.scrollTop=b.scrollHeight}
+function botReply(q){q=q.toLowerCase();if(q.includes("size"))return "Our tees run true to size. Between sizes, choose the larger one for a relaxed fit. A full size chart sits beside every product on a live store.";if(q.includes("ship"))return "Demo shipping answer: orders leave in 2 to 4 business days with tracking by email, and shipping is free over $75.";if(q.includes("return"))return "Demo returns answer: 30 days to return unworn items, with refund timing stated clearly before checkout.";if(q.includes("discount")||q.includes("code")||q.includes("offer")){setTimeout(openPopup,500);return "Yes, join the list in the popup opening now for 10% off your first order."}return "Thanks for asking. On a live store this chat connects to the store owner or support app, so sizing and order questions get answered before checkout."}
+function quickChat(q){addBubble(q,"me");setTimeout(()=>addBubble(botReply(q),"bot"),450)}
+function sendChat(e){e.preventDefault();const input=document.getElementById("chatInput");const q=input.value.trim();if(!q)return;input.value="";quickChat(q)}
+setTimeout(()=>{const b=document.getElementById("chatBody");if(b&&!document.getElementById("chatPanel").classList.contains("open"))addBubble("Still choosing a size? Tap Live chat and I will help.","bot")},14000);
+renderCart();toast(products[i].name+" added to cart");openCart()}
 function changeQty(key,d){const item=cart.find(x=>x.key===key);if(!item)return;item.qty+=d;if(item.qty<1)cart=cart.filter(x=>x.key!==key);renderCart()}
 function renderCart(){const count=cart.reduce((a,x)=>a+x.qty,0),sub=cart.reduce((a,x)=>a+products[x.i].price*x.qty,0);document.getElementById("cartCount").textContent=count;
 document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{const p=products[x.i];return `<div class="cartitem"><img src="${p.img}" alt="${p.alt}"><div><b style="color:#072a5e">${p.name}</b><p class="small">${x.colour} · Size ${x.size}</p><b>${money(p.price*x.qty)}</b><div class="qty"><button onclick="changeQty('${x.key}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${x.key}',1)">+</button></div></div></div>`}).join(""):`<p class="small">Your cart is empty. Add a best seller to see the full buying flow.</p>`;
@@ -181,6 +213,13 @@ function claim(e){e.preventDefault();document.getElementById("codeBox").innerHTM
 function subscribe(e){e.preventDefault();toast("Demo only, nothing stored");e.target.reset()}
 function finishCheckout(e){e.preventDefault();document.getElementById("success").style.display="block";toast("Demo order complete")}
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+
+function toggleChat(){document.getElementById("chatPanel").classList.toggle("open")}
+function addBubble(text,who){const d=document.createElement("div");d.className="bubble "+who;d.textContent=text;const b=document.getElementById("chatBody");b.appendChild(d);b.scrollTop=b.scrollHeight}
+function botReply(q){q=q.toLowerCase();if(q.includes("size"))return "Our tees run true to size. Between sizes, choose the larger one for a relaxed fit. A full size chart sits beside every product on a live store.";if(q.includes("ship"))return "Demo shipping answer: orders leave in 2 to 4 business days with tracking by email, and shipping is free over $75.";if(q.includes("return"))return "Demo returns answer: 30 days to return unworn items, with refund timing stated clearly before checkout.";if(q.includes("discount")||q.includes("code")||q.includes("offer")){setTimeout(openPopup,500);return "Yes, join the list in the popup opening now for 10% off your first order."}return "Thanks for asking. On a live store this chat connects to the store owner or support app, so sizing and order questions get answered before checkout."}
+function quickChat(q){addBubble(q,"me");setTimeout(()=>addBubble(botReply(q),"bot"),450)}
+function sendChat(e){e.preventDefault();const input=document.getElementById("chatInput");const q=input.value.trim();if(!q)return;input.value="";quickChat(q)}
+setTimeout(()=>{const b=document.getElementById("chatBody");if(b&&!document.getElementById("chatPanel").classList.contains("open"))addBubble("Still choosing a size? Tap Live chat and I will help.","bot")},14000);
 renderCart();
 setTimeout(()=>{if(!sessionStorage.getItem("novaPopupSeen"))openPopup()},4500);
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open")}));
